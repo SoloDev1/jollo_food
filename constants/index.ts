@@ -33,7 +33,7 @@ import emptyState from "@/assets/images/empty-state.png";
 import fries from "@/assets/images/fries.png";
 import jellofAd from "@/assets/images/jellof-ad.png";
 import loginGraphic from "@/assets/images/login-graphic.png";
-import logo from "@/assets/images/logo2.png";
+import logo from "@/assets/images/logo.png";
 import mozarellaSticks from "@/assets/images/mozarella-sticks.png";
 import mushrooms from "@/assets/images/mushrooms.png";
 import onionRings from "@/assets/images/onion-rings.png";
@@ -62,7 +62,7 @@ export const CATEGORIES = [
     },
     {
         id: "5",
-        name: "BURGERS",
+        name: "Pastries",
     },
 ];
 
