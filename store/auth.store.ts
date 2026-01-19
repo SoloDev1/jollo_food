@@ -29,7 +29,6 @@ const useAuthStore = create<AuthState>((set) => ({
         const user = await getCurrentUser();
         if(user){
             set({isAuthenticated: true, user: user as unknown as User});
-            console.log('Worked!!!!!!!')
         }else{set({isAuthenticated: false, user: null}); }
 
     }catch(error){

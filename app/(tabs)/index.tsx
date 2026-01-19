@@ -1,7 +1,8 @@
 import CartButton from "@/components/CartButton";
 import { images, offers } from "@/constants";
 import cn from "clsx";
-import React, { Fragment } from "react";
+import { router, useLocalSearchParams } from "expo-router";
+import React, { Fragment, useState } from "react";
 import {
   FlatList,
   Image,
@@ -13,6 +14,16 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Index() {
+  const params = useLocalSearchParams<{ path?: string }>();
+  const [route, setRoute] = useState(params.path);
+
+  const handleRoute = (text: string) => {
+    router.push({
+      pathname: "/(tabs)/search", // 👈 Change this to your actual Search Page route
+      params: { query: text }, // 👈 This passes the text to the search bar
+    });
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-white">
       <FlatList
@@ -20,15 +31,19 @@ export default function Index() {
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item, index }) => {
           const isEven = index % 2 === 0;
+
           return (
             <View>
               <Pressable
                 className={cn(
                   "offer-card justify-between",
-                  isEven ? "flex-row-reverse" : "flex-row"
+                  isEven ? "flex-row-reverse" : "flex-row",
                 )}
                 style={{ backgroundColor: item.color }}
                 android_ripple={{ color: "#fffff22" }}
+                onPress={() => {
+                  handleRoute(item.title);
+                }}
               >
                 {({ pressed }) => (
                   <Fragment>
@@ -42,7 +57,7 @@ export default function Index() {
                     <View
                       className={cn(
                         "offer-card__info",
-                        isEven ? "pl-10" : "pr-10"
+                        isEven ? "pl-10" : "pr-10",
                       )}
                     >
                       <Text className={"text-white h1-bold leading-tight"}>
@@ -68,6 +83,7 @@ export default function Index() {
               <Text className="small-bold text-primary">DELIVERY TO</Text>
               <TouchableOpacity
                 className={"flex-center flex-row gap-x-1 mt-0.5"}
+                onPress={() => {}}
               >
                 <Text className={"paragraph-bold text-dark-100"}>Nigeria</Text>
                 <Image

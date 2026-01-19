@@ -47,7 +47,8 @@
           "project": "react-native",
           "organization": "solodev-47"
         }
-      ]
+      ],
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,

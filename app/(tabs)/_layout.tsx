@@ -16,7 +16,7 @@ const TabIcon = ({ icon, focused, title }: TabBarIconProps) => (
     <Text
       className={cn(
         "text-sm font-bold",
-        focused ? "text-primary" : "text-gray-100"
+        focused ? "text-primary" : "text-gray-100",
       )}
     >
       {title}
@@ -61,6 +61,15 @@ const TabsLayout = () => {
           ),
         }}
       />
+      <Tabs.Screen
+        name="search"
+        options={{
+          title: "Search",
+          tabBarIcon: ({ focused }) => (
+            <TabIcon icon={images.search} title="Search" focused={focused} />
+          ),
+        }}
+      />
 
       <Tabs.Screen
         name="cart"
@@ -68,16 +77,6 @@ const TabsLayout = () => {
           title: "Cart",
           tabBarIcon: ({ focused }) => (
             <TabIcon icon={images.bag} title="Cart" focused={focused} />
-          ),
-        }}
-      />
-
-      <Tabs.Screen
-        name="search"
-        options={{
-          title: "Search",
-          tabBarIcon: ({ focused }) => (
-            <TabIcon icon={images.search} title="Search" focused={focused} />
           ),
         }}
       />
